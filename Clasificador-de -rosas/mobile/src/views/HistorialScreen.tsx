@@ -1,6 +1,6 @@
 import { FlatList, StyleSheet, Text } from "react-native";
 import { useHistorialViewModel } from "@/viewmodels/useHistorialViewModel";
-import TarjetaResultado from "@/views/components/TarjetaResultado";
+import TarjetaResultado from "@/components/TarjetaResultado";
 
 export default function HistorialScreen() {
   const vm = useHistorialViewModel();

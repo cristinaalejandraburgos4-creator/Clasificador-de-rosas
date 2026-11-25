@@ -3,8 +3,8 @@ import { ActivityIndicator, Pressable, ScrollView,
 import { Link } from "expo-router";
 import { CAMPOS } from "@/models/campos";
 import { usePrediccionViewModel } from "@/viewmodels/usePrediccionViewModel";
-import CampoEntrada from "@/views/components/CampoEntrada";
-import TarjetaResultado from "@/views/components/TarjetaResultado";
+import CampoEntrada from "@/components/CampoEntrada";
+import TarjetaResultado from "@/components/TarjetaResultado";
 
 export default function FormularioScreen() {
   const vm = usePrediccionViewModel();

@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Mi clasificador de rosas",
+    "slug": "mi-clasificador-de-rosas",
+    "android": {
+      "package": "com.clasificador.rosas",
+      "adaptiveIcon": {
+        "backgroundColor": "#14284B"
+      }
+    }
+  }
+}

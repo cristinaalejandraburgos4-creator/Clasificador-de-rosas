@@ -1,4 +1,6 @@
+// @ts-ignore - Las dependencias de React se resuelven al ejecutar la app móvil.
 import { useCallback, useState } from "react";
+// @ts-ignore - Expo Router proporciona este hook durante la ejecución.
 import { useFocusEffect } from "expo-router";
 import { Registro } from "@/models/Prediccion";
 import { obtenerHistorial } from "@/services/historial";

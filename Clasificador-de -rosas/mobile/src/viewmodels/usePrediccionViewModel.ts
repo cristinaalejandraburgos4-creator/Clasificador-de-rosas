@@ -4,55 +4,61 @@ import { Entrada, Prediccion } from "@/models/Prediccion";
 import { predecir } from "@/services/api";
 import { guardar } from "@/services/historial";
 
+const VACIO: Record<string, string> = Object.fromEntries(
+  CAMPOS.map((c) => [c.clave, ""])
+);
+
 export function usePrediccionViewModel() {
-  const [campos, setCampos] = useState<Record<string, string>>(
-    Object.fromEntries(CAMPOS.map((campo) => [campo.clave, ""]))
-  );
+  const [campos, setCampos] = useState<Record<string, string>>(VACIO);
+  const [resultado, setResultado] = useState<Prediccion | null>(null);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [resultado, setResultado] = useState<Prediccion | null>(null);
 
   const actualizar = (clave: string, valor: string) => {
-    setCampos((actual) => ({ ...actual, [clave]: valor }));
+    setError(null);
+    setCampos((prev) => ({ ...prev, [clave]: valor }));
   };
 
-  const enviar = async () => {
-    setError(null);
+  const limpiar = () => {
+    setCampos(VACIO);
     setResultado(null);
+    setError(null);
+  };
 
-    const entrada: Entrada = {};
+  async function enviar() {
+    const falta = CAMPOS.find((c) => campos[c.clave].trim() === "");
+    if (falta) {
+      setError(`Falta: ${falta.etiqueta}`);
+      return;
+    }
 
-    for (const campo of CAMPOS) {
-      const valor = campos[campo.clave].trim();
-
-      if (!valor) {
-        setError(`Completa el campo: ${campo.etiqueta}`);
-        return;
-      }
-
-      if (campo.tipo === "numero") {
-        const numero = Number(valor);
-        if (!Number.isFinite(numero)) {
-          setError(`${campo.etiqueta} debe ser un numero valido`);
-          return;
-        }
-        entrada[campo.clave] = numero;
-      } else {
-        entrada[campo.clave] = valor;
-      }
+    const numeroInvalido = CAMPOS.find(
+      (c) => c.tipo === "numero" && Number.isNaN(Number(campos[c.clave]))
+    );
+    if (numeroInvalido) {
+      setError(`Valor numérico no válido en: ${numeroInvalido.etiqueta}`);
+      return;
     }
 
     setCargando(true);
+    setError(null);
     try {
-      const prediccion = await predecir(entrada);
-      setResultado(prediccion);
-      guardar(prediccion);
+      const entrada = Object.fromEntries(
+        CAMPOS.map((c) => [
+          c.clave,
+          c.tipo === "numero" ? Number(campos[c.clave]) : campos[c.clave].trim(),
+        ])
+      ) as Entrada;
+
+      const r = await predecir(entrada);
+      setResultado(r);
+      await guardar(r);
     } catch {
-      setError("No se pudo realizar la prediccion");
+      setError("No se pudo obtener la predicción");
     } finally {
       setCargando(false);
     }
-  };
+  }
 
-  return { campos, actualizar, enviar, cargando, error, resultado };
+  return { campos, resultado, cargando, error, actualizar, enviar, limpiar };
 }

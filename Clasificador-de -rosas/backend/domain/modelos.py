@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 
-# Valores que puede traer un campo: número o texto
 Valor = float | str
 
 

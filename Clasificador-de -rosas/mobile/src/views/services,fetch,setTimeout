@@ -1,1 +1,0 @@
-grep -rnE "services|fetch|setTimeout" src/views

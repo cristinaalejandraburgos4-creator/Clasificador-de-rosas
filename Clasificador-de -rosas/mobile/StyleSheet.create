@@ -1,0 +1,8 @@
+export default function Saludo() {
+  return <Text style={styles.titulo}>Hola</Text>;
+}
+
+const styles = StyleSheet.create({
+  titulo: { fontSize: letra.titulo, color: colores.primario },
+}); 
+<Text style={[styles.texto, !primario && styles.textoSecundario]}>cd

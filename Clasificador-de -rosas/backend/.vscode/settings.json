@@ -1,0 +1,6 @@
+{
+  "python.analysis.extraPaths": [
+    "Clasificador-de -rosas/backend",
+    "."
+  ]
+}
